@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My DevOps Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: linear-gradient(120deg, #2563eb, #9333ea, #ec4899);
+            padding: 65px 20px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin: 15px 0;
+        }
+
+        .subtitle {
+            font-size: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #166534;
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 30px;
+            margin-top: 15px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            border-top: 4px solid #38bdf8;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px #38bdf866;
+        }
+
+        .aws { color: #ff9900; }
+        .jenkins { color: #fb7185; }
+        .docker { color: #38bdf8; }
+        .github { color: #c084fc; }
+        .linux { color: #4ade80; }
+        .terraform { color: #a78bfa; }
+
+        .pipeline {
+            background: linear-gradient(120deg, #0369a1, #4338ca);
+            margin: 30px auto;
+            max-width: 940px;
+            padding: 30px;
+            border-radius: 15px;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #020617;
+            padding: 25px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Welcome to My DevOps World</h1>
+        <p class="subtitle">Building | Automating | Deploying</p>
+        <div class="status">Application is Running</div>
+    </header>
+
+    <h2>My DevOps Skills</h2>
+
+    <section class="skills">
+
+        <div class="card">
+            <h2 class="aws">AWS</h2>
+            <p>Cloud Infrastructure</p>
+        </div>
+
+        <div class="card">
+            <h2 class="jenkins">Jenkins</h2>
+            <p>CI/CD Automation</p>
+        </div>
+
+        <div class="card">
+            <h2 class="docker">Docker</h2>
+            <p>Containerization</p>
+        </div>
+
+        <div class="card">
+            <h2 class="github">GitHub</h2>
+            <p>Source Code Management</p>
+        </div>
+
+        <div class="card">
+            <h2 class="linux">Linux</h2>
+            <p>System Administration</p>
+        </div>
+
+        <div class="card">
+            <h2 class="terraform">Terraform</h2>
+            <p>Infrastructure as Code</p>
+        </div>
+
+    </section>
+
+    <section class="pipeline">
+        <h2>My Automated CI/CD Project</h2>
+        <h3>GitHub → Jenkins → Docker → AWS EC2</h3>
+        <p>Automated Application Deployment</p>
+    </section>
+
+    <footer>
+        <p>Designed by Deepak Tripathi</p>
+        <p>DevOps Portfolio | Version 1.0</p>
+    </footer>
+
+</body>
+</html>
