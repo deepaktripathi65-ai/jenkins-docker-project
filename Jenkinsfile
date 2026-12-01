@@ -1,32 +1,35 @@
 pipeline {
-    agent any 
+    agent any
 
-        stages {
-            stage ('Chekout') {
-                steps {
-                    git branch: 'main', url: 'https://github.com/deepaktripathi65-ai/jenkins-docker-project.git'
-                }
-            }
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+    }
 
-            stage ('Build') {
-                steps {
-                    sh 'docker build -t devops-website:v1 .'
-                }
-            }
-
-            stage ('Deploy') {
-                steps {
-                    sh 'docker run -d  --name devops-web -p 8081:80 devops-website:v1'
-                }
-            }
-
-                    stage('Test') {
+    stages {
+        stage('Checkout') {
             steps {
-                sh 'curl -f http://localhost:8081'
-
+                git branch: 'main', url: 'https://github.com/deepaktripathi65-ai/jenkins-docker-project.git'
+            }
         }
 
+        stage('Build') {
+            steps {
+                sh 'docker build -t devops-website:v1 .'
+            }
+        }
 
+        stage('Deploy') {
+            steps {
+                sh 'docker rm -f devops-web || true'
+                sh 'docker run -d --name devops-web -p 8081:80 devops-website:v1'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'curl -f --retry 5 --retry-connrefused http://localhost:8081'
+            }
+        }
     }
-}
 }
